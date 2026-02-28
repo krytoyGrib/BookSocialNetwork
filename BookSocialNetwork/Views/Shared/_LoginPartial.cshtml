@@ -1,0 +1,30 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using BookSocialNetwork.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        <li class="nav-item">
+            <a class="nav-link text-dark fw-bold" asp-controller="Library" asp-action="Index" title="Моя полка">
+                <i class="fas fa-user-circle me-1"></i> @(currentUser?.Nickname ?? User.Identity.Name)
+            </a>
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="nav-link btn btn-link text-danger border-0 shadow-none">Выйти</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Регистрация</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Вход</a>
+        </li>
+    }
+</ul>

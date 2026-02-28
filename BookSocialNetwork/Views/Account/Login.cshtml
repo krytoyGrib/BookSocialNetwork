@@ -1,0 +1,14 @@
+﻿@model LoginViewModel
+<div class="container mt-5">
+    <div class="card shadow border-0 mx-auto" style="max-width: 400px;">
+        <div class="card-body p-4 text-center">
+            <h3 class="fw-bold mb-4">Вход в BookNetwork</h3>
+            <form asp-action="Login" method="post">
+                <input asp-for="Email" class="form-control mb-3" placeholder="Email" required>
+                <input asp-for="Password" type="password" class="form-control mb-3" placeholder="Пароль" required>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill">Войти</button>
+            </form>
+            <p class="mt-3 small">Нет аккаунта? <a asp-action="Register">Регистрация</a></p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿@model BookSocialNetwork.Models.ApplicationUser
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card shadow-sm border-0 p-4 text-center">
+        <h3>Настройки профиля</h3>
+        <div class="my-3">
+            <img src="@(string.IsNullOrEmpty(Model.AvatarUrl) ? "https://via.placeholder.com" : Model.AvatarUrl)"
+                 class="rounded-circle shadow" style="width: 150px; height: 150px; object-fit: cover;">
+        </div>
+        <form asp-action="Profile" method="post">
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Ваш Никнейм</label>
+                <input name="nickname" value="@Model.Nickname" class="form-control" placeholder="Напр: Книжный Червь">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Ссылка на аватар (URL)</label>
+                <input name="avatarUrl" value="@Model.AvatarUrl" class="form-control" placeholder="http://...">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Сохранить изменения</button>
+        </form>
+    </div>
+</div>

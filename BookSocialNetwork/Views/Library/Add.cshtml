@@ -1,0 +1,65 @@
+﻿@model IEnumerable<BookSocialNetwork.Models.BookCatalog>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<div class="container mt-4">
+    <div class="row">
+      
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-4 p-4 mb-4">
+                <h3 class="fw-bold mb-4 text-primary">Выберите из каталога</h3>
+
+                <form method="get" class="input-group mb-4">
+                    <input type="text" name="search" class="form-control rounded-start-pill px-4 border-primary"
+                           placeholder="Найти книгу или автора...">
+                    <button type="submit" class="btn btn-primary rounded-end-pill px-4">Искать</button>
+                </form>
+
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col">
+                            <div class="card h-100 border bg-light">
+                                <div class="card-body d-flex flex-column">
+                                    <h6 class="fw-bold mb-1">@item.Title</h6>
+                                    <p class="small text-muted mb-3">@item.Author</p>
+                                    <form asp-action="AddToMyLibrary" method="post" class="mt-auto">
+                                        <input type="hidden" name="catalogId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success w-100 rounded-pill">
+                                            + На полку
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-4 p-4 bg-primary text-white">
+                <h4 class="fw-bold mb-3">Нет нужной книги?</h4>
+                <p class="small opacity-75">Добавьте её в общую базу, и другие читатели тоже смогут её найти!</p>
+
+                <form asp-action="CreateAndAdd" method="post" class="mt-3">
+                    <div class="mb-2">
+                        <label class="small fw-bold">Название</label>
+                        <input name="title" class="form-control border-0" placeholder="Напр: 1984" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="small fw-bold">Автор</label>
+                        <input name="author" class="form-control border-0" placeholder="Джордж Оруэлл" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Описание</label>
+                        <textarea name="description" class="form-control border-0" rows="3" placeholder="О чем эта книга..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold rounded-pill shadow-sm">
+                        Создать и добавить себе
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
